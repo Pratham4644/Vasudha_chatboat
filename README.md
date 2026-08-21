@@ -1,7 +1,7 @@
 # Vasudha — Offline Multimodal RAG for Agricultural Advisory
 
 > **Fully offline. CPU-only. No cloud dependencies.**
-> A retrieval-augmented generation system that lets farmers query agricultural knowledge using text — with multimodal (image + text) support actively in research.
+> A retrieval-augmented generation system that lets farmers query agricultural knowledge using text — with a multimodal (image + text) extension proposed as future work.
 
 ---
 
@@ -9,9 +9,9 @@
 
 Vasudha is an end-to-end offline RAG pipeline built for agricultural advisory in low-resource environments. It indexes domain-specific agronomic documents (crop guides, field manuals, disease references) and answers natural language queries entirely on-device — no internet, no GPU, no API calls.
 
-The system was built from scratch as undergraduate research at ADCET, Sangli. It achieved **91% top-3 retrieval accuracy** on an internal pilot benchmark of 20 query-answer pairs, won **1st place at the ADCET internal hackathon**, and was selected to represent the college at the **DIPEX state-level project exhibition**.
+The system was built from scratch as undergraduate research at ADCET, Sangli. It achieved **89% top-3 retrieval accuracy** on an internal pilot benchmark of 20 query-answer pairs, won **1st Runner-Up at the ADCET Hackathon Season 3**, and was selected as a finalist at **Dipex 2026**.
 
-It now forms the baseline for ongoing MEXT-funded research into **multimodal retrieval** — extending the pipeline to accept visual crop observations (photographs of disease symptoms) as queries alongside text.
+I'm proposing this system as the baseline for a future research direction into **multimodal retrieval** — extending the pipeline to accept visual crop observations (photographs of disease symptoms) as queries alongside text.
 
 ---
 
@@ -67,7 +67,7 @@ Answer Generation         ← TinyLlama-1.1B via Ollama | streamed output
 
 | Metric | Value | Note |
 |---|---|---|
-| Top-3 Retrieval Accuracy | **91%** | Internal pilot, 20 manually constructed query-answer pairs |
+| Top-3 Retrieval Accuracy | **89%** | Internal pilot, 20 manually constructed query-answer pairs |
 | Hardware | CPU-only | Intel i5-8250U, 8 GB RAM — no GPU required |
 | External APIs | None | Fully offline after model download |
 
@@ -168,19 +168,19 @@ Covers three crops currently indexed:
 
 ---
 
-## Research Extension (In Progress)
+## Proposed Future Direction
 
-This project is the baseline system for ongoing research into **Multimodal RAG for Agricultural Advisory** — the proposed contribution for a MEXT 2027 research scholarship targeting the University of Tokyo, Tohoku University, and Osaka University.
+I'm currently working on extending this system toward **multimodal RAG for agricultural advisory**, using this pipeline as the baseline. This is not yet funded or affiliated with any institution — it's the research direction I want to pursue at the graduate level.
 
-The extension adds a **visual query path**: a lightweight vision encoder (<25M parameters) trained on PlantVillage crop disease data, aligned to the same 384-dimensional embedding space as the text encoder via contrastive projection. Both paths query the same FAISS index.
+The proposed extension adds a **visual query path**: a lightweight vision encoder (<25M parameters) trained on PlantVillage crop disease data, aligned to the same 384-dimensional embedding space as the text encoder via contrastive projection, so both image and text queries could search the same FAISS index.
 
-**Research objectives:**
-- Benchmark MobileViT-XS, EfficientNet-B0, and ResNet-18 on CPU inference speed vs. classification accuracy
-- Compare three alignment strategies: contrastive projection (CLIP-inspired), adapter fine-tuning, zero-shot linear projection
-- Build and release a 200-query annotated multimodal benchmark for agricultural retrieval evaluation
-- Profile end-to-end latency and memory on a 4 GB RAM CPU-only testbed
+**Planned research questions:**
+- How do MobileViT-XS, EfficientNet-B0, and ResNet-18 compare on CPU inference speed vs. classification accuracy for this task?
+- Which alignment strategy works best under tight compute budgets — contrastive projection (CLIP-inspired), adapter fine-tuning, or zero-shot linear projection?
+- Can a small annotated multimodal benchmark for agricultural retrieval be built and released to support this line of work?
+- What's the realistic latency/memory profile on a 4 GB RAM CPU-only device?
 
-**Target conferences:** ACL Findings, EMNLP, IJCAI
+I'm still scoping this work and open to shaping it around a lab's existing research direction.
 
 ---
 
